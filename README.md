@@ -34,7 +34,7 @@ With `vim.pack` (Neovim 0.12+):
 
 ```lua
 vim.pack.add({
-  'https://github.com/barrettruth/diffs.nvim',
+  'https://forge.barrettruth.com/barrettruth/diffs.nvim',
 })
 ```
 
