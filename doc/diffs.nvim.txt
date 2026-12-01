@@ -68,10 +68,8 @@ With vim.pack (Neovim 0.12+): >lua
     })
 <
 
-Do not lazy load with `event`, `lazy`, `ft`, `config`, or `keys`.
-
-NOTE: Load your colorscheme before diffs.nvim. With lazy.nvim, set `priority =
-1000` and `lazy = false` on your colorscheme plugin.
+Load your colorscheme first, then load diffs.nvim at startup rather than
+waiting for a filetype, command, or keypress.
 
 See |diffs.nvim-config| for customization, |diffs.nvim-integrations| for
 plugin support.
