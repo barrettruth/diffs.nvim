@@ -6,7 +6,8 @@ Diffs uses Treesitter or Vim syntax to highlight the code inside diff hunks.
 It adds line backgrounds and intra-line highlights, and adjusts colors in native
 diff windows.
 
-> **NOTE:** `diffs.nvim` handles highlighting on its own. For `:Diff`, `:Review`
+> [!NOTE]
+> `diffs.nvim` handles highlighting on its own. For `:Diff`, `:Review`
 > (formerly `:Diff review`), and conflict resolution, install
 > [diffs-collection.nvim](https://forge.barrettruth.com/barrettruth/diffs-collection.nvim) alongside it.
 
