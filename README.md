@@ -6,6 +6,10 @@ Diffs uses Treesitter or Vim syntax to highlight the code inside diff hunks.
 It adds line backgrounds and intra-line highlights, and adjusts colors in native
 diff windows.
 
+> **NOTE:** `diffs.nvim` handles highlighting on its own. For `:Diff`, `:Review`
+> (formerly `:Diff review`), and conflict resolution, install
+> [diffs-collection.nvim](https://forge.barrettruth.com/barrettruth/diffs-collection.nvim) alongside it.
+
 <img width="1719" height="1040" alt="image" src="https://github.com/user-attachments/assets/c26cd9d4-b8f7-4386-aa47-6e7cf2fef9cb" />
 
 ## Requirements
@@ -51,12 +55,6 @@ set diffopt+=inline:word
 
 See `:help diffs.nvim` for configuration and the Lua API. Run `:checkhealth diffs`
 for dependency information.
-
-## Diff commands and conflicts
-
-[diffs-collection.nvim](https://forge.barrettruth.com/barrettruth/diffs-collection.nvim)
-contains file comparison, repository review, split views, quickfix navigation,
-and conflict resolution. Install it alongside diffs.nvim for these workflows.
 
 ## Limitations
 
