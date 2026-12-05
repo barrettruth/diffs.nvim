@@ -126,14 +126,11 @@ describe('diff', function()
       assert.is_not_nil(result)
     end)
 
-    it('handles multi-byte UTF-8 content', function()
-      local result = diff.compute_intra_hunks({
-        '-local x = "héllo"',
-        '+local x = "wörld"',
-      })
+    it('covers whole changed characters at byte offsets', function()
+      local result = diff.compute_intra_hunks({ '-本かき', '+本がき' })
       assert.is_not_nil(result)
-      assert.is_true(#result.del_spans > 0)
-      assert.is_true(#result.add_spans > 0)
+      assert.are.same({ { line = 1, col_start = 4, col_end = 7 } }, result.del_spans)
+      assert.are.same({ { line = 2, col_start = 4, col_end = 7 } }, result.add_spans)
     end)
 
     it('returns nil when del and add are identical', function()

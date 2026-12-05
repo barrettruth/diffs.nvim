@@ -94,13 +94,19 @@ local function byte_diff(old_text, new_text, diff_opts)
 end
 
 ---@param s string
----@return string[]
-local function split_bytes(s)
-  local bytes = {}
-  for i = 1, #s do
-    table.insert(bytes, s:sub(i, i))
+---@return string text One character per line for vim.text.diff.
+---@return integer[] columns Byte column of each character and the end of the line.
+local function split_chars(s)
+  local chars, columns = {}, {}
+  local col = 1
+  while col <= #s do
+    local last = col + vim.str_utf_end(s, col)
+    columns[#columns + 1] = col
+    chars[#chars + 1] = s:sub(col, last) .. '\n'
+    col = last + 1
   end
-  return bytes
+  columns[#columns + 1] = #s + 1
+  return table.concat(chars), columns
 end
 
 --- Drop intra-line spans whose covered text is purely whitespace, so that
@@ -270,11 +276,8 @@ local function char_diff_pair(old_line, new_line, del_idx, add_idx, diff_opts)
   ---@type diffs.CharSpan[]
   local add_spans = {}
 
-  local old_bytes = split_bytes(old_line)
-  local new_bytes = split_bytes(new_line)
-
-  local old_text = table.concat(old_bytes, '\n') .. '\n'
-  local new_text = table.concat(new_bytes, '\n') .. '\n'
+  local old_text, old_cols = split_chars(old_line)
+  local new_text, new_cols = split_chars(new_line)
 
   local char_opts = diff_opts
   if diff_opts and diff_opts.linematch then
@@ -287,16 +290,16 @@ local function char_diff_pair(old_line, new_line, del_idx, add_idx, diff_opts)
     if ch.old_count > 0 then
       table.insert(del_spans, {
         line = del_idx,
-        col_start = ch.old_start,
-        col_end = ch.old_start + ch.old_count,
+        col_start = old_cols[ch.old_start],
+        col_end = old_cols[ch.old_start + ch.old_count],
       })
     end
 
     if ch.new_count > 0 then
       table.insert(add_spans, {
         line = add_idx,
-        col_start = ch.new_start,
-        col_end = ch.new_start + ch.new_count,
+        col_start = new_cols[ch.new_start],
+        col_end = new_cols[ch.new_start + ch.new_count],
       })
     end
   end
