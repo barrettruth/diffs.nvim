@@ -133,6 +133,25 @@ describe('diff', function()
       assert.are.same({ { line = 2, col_start = 4, col_end = 7 } }, result.add_spans)
     end)
 
+    it('includes the base character when combining marks change', function()
+      local acute = vim.fn.nr2char(0x0301)
+      local grave = vim.fn.nr2char(0x0300)
+      local dakuten = vim.fn.nr2char(0x3099)
+      local cases = {
+        { 'cafe', 'cafe' .. acute, 4, 5, 7 },
+        { 'cafe' .. acute, 'cafe', 4, 7, 5 },
+        { 'cafe' .. acute, 'cafe' .. grave, 4, 7, 7 },
+        { '本かき', '本か' .. dakuten .. 'き', 4, 7, 10 },
+        { 'cafe' .. acute .. 'x', 'cafe' .. acute .. grave .. 'x', 4, 7, 9 },
+      }
+      for _, case in ipairs(cases) do
+        local result = diff.compute_intra_hunks({ '-' .. case[1], '+' .. case[2] })
+        assert.is_not_nil(result)
+        assert.are.same({ { line = 1, col_start = case[3], col_end = case[4] } }, result.del_spans)
+        assert.are.same({ { line = 2, col_start = case[3], col_end = case[5] } }, result.add_spans)
+      end
+    end)
+
     it('returns nil when del and add are identical', function()
       local result = diff.compute_intra_hunks({
         '-local x = 1',

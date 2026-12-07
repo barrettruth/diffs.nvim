@@ -94,16 +94,15 @@ local function byte_diff(old_text, new_text, diff_opts)
 end
 
 ---@param s string
----@return string text One character per line for vim.text.diff.
+---@return string text One character with its combining marks per line for vim.text.diff.
 ---@return integer[] columns Byte column of each character and the end of the line.
 local function split_chars(s)
   local chars, columns = {}, {}
   local col = 1
-  while col <= #s do
-    local last = col + vim.str_utf_end(s, col)
+  for _, char in ipairs(vim.fn.split(s, '\\zs')) do
     columns[#columns + 1] = col
-    chars[#chars + 1] = s:sub(col, last) .. '\n'
-    col = last + 1
+    chars[#chars + 1] = char .. '\n'
+    col = col + #char
   end
   columns[#columns + 1] = #s + 1
   return table.concat(chars), columns
