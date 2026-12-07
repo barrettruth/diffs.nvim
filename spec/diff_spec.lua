@@ -87,23 +87,6 @@ describe('diff', function()
       assert.is_nil(result)
     end)
 
-    it('identifies correct byte offsets for word change', function()
-      local result = diff.compute_intra_hunks({
-        '-local x = 1',
-        '+local x = 2',
-      })
-      assert.is_not_nil(result)
-
-      assert.are.equal(1, #result.del_spans)
-      assert.are.equal(1, #result.add_spans)
-      local del_span = result.del_spans[1]
-      local add_span = result.add_spans[1]
-      local del_text = ('local x = 1'):sub(del_span.col_start, del_span.col_end - 1)
-      local add_text = ('local x = 2'):sub(add_span.col_start, add_span.col_end - 1)
-      assert.are.equal('1', del_text)
-      assert.are.equal('2', add_text)
-    end)
-
     it('handles multiple change groups separated by context', function()
       local result = diff.compute_intra_hunks({
         '-local a = 1',
@@ -127,17 +110,12 @@ describe('diff', function()
     end)
 
     it('covers whole changed characters at byte offsets', function()
-      local result = diff.compute_intra_hunks({ '-本かき', '+本がき' })
-      assert.is_not_nil(result)
-      assert.are.same({ { line = 1, col_start = 4, col_end = 7 } }, result.del_spans)
-      assert.are.same({ { line = 2, col_start = 4, col_end = 7 } }, result.add_spans)
-    end)
-
-    it('includes the base character when combining marks change', function()
       local acute = vim.fn.nr2char(0x0301)
       local grave = vim.fn.nr2char(0x0300)
       local dakuten = vim.fn.nr2char(0x3099)
       local cases = {
+        { 'local x = 1', 'local x = 2', 11, 12, 12 },
+        { '本かき', '本がき', 4, 7, 7 },
         { 'cafe', 'cafe' .. acute, 4, 5, 7 },
         { 'cafe' .. acute, 'cafe', 4, 7, 5 },
         { 'cafe' .. acute, 'cafe' .. grave, 4, 7, 7 },
