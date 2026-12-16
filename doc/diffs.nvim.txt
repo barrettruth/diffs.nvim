@@ -211,6 +211,7 @@ It updates its groups after ColorScheme events.
     DiffsDelete         Removed line background
     DiffsAddText        Changed text on added lines
     DiffsDeleteText     Changed text on removed lines
+    DiffsDim            Whitespace changes ignored by 'diffopt'
     DiffsDiffAdd        Native diff added line background
     DiffsDiffDelete     Native diff deleted line colors
     DiffsDiffChange     Native diff changed line background

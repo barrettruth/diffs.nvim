@@ -344,6 +344,7 @@ describe('diffs.runtime', function()
       end
       runtime._test.compute_highlight_groups()
       assert.are.equal(0x282828, set_calls.DiffsClear.bg)
+      assert.are.equal(0x2f2f2d, set_calls.DiffsDim.bg)
     end)
 
     it('leaves conflict number highlights to the collection', function()
