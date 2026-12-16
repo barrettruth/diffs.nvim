@@ -58,6 +58,26 @@ describe('diffs.config', function()
       assert.is_table(opts.highlights.treesitter)
     end)
 
+    it('reads only supported settings and line limits', function()
+      local options = {
+        unknown = true,
+        view = { unknown = true },
+        integrations = { 'unknown', 'fugitive' },
+        highlights = {
+          unknown = true,
+          treesitter = false,
+          vim = { unknown = true },
+          intra = true,
+        },
+      }
+      local expected = config.new({ integrations = { 'fugitive' } })
+      assert.are.same(expected, config.new(options))
+      options.integrations = { unknown = true, fugitive = true }
+      options.highlights.treesitter = true
+      options.highlights.intra = false
+      assert.are.same(expected, config.new(options))
+    end)
+
     it('accepts boolean and table highlight settings', function()
       for _, key in ipairs({ 'vim' }) do
         local defaults = config.new().highlights[key]

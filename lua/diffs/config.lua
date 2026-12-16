@@ -35,27 +35,12 @@ local integration_metadata = require('diffs.integrations')
 ---@field highlights diffs.Highlights
 ---@field integrations diffs.IntegrationsConfig
 
----@type diffs.Config
-local DEFAULTS = {
-  debug = false,
-  view = {
-    prefix = true,
-  },
-  highlights = {
-    background = true,
-    warn_max_lines = true,
-    treesitter = {
-      max_lines = 500,
-    },
-    vim = {
-      max_lines = 200,
-    },
-    intra = {
-      max_lines = 500,
-    },
-  },
-  integrations = {},
-}
+---@param options any
+---@param default integer
+---@return { max_lines: integer }
+local function line_limit(options, default)
+  return { max_lines = type(options) == 'table' and options.max_lines or default }
+end
 
 ---@param opts? table
 ---@return string[]
@@ -66,14 +51,22 @@ end
 ---@param opts? table
 ---@return diffs.Config
 function M.new(opts)
-  opts = vim.tbl_extend('force', opts or {}, {
-    integrations = integration_metadata.normalize(opts and opts.integrations),
-  })
-  local result = vim.tbl_deep_extend('force', DEFAULTS, opts)
-  if result.highlights.vim == true then
-    result.highlights.vim = vim.deepcopy(DEFAULTS.highlights.vim)
-  end
-  return result
+  opts = opts or {}
+  local view = opts.view or {}
+  local highlights = opts.highlights or {}
+  return {
+    debug = opts.debug or false,
+    view = { prefix = view.prefix ~= false },
+    highlights = {
+      background = highlights.background ~= false,
+      blend_alpha = highlights.blend_alpha,
+      warn_max_lines = highlights.warn_max_lines ~= false,
+      treesitter = line_limit(highlights.treesitter, 500),
+      vim = highlights.vim ~= false and line_limit(highlights.vim, 200),
+      intra = line_limit(highlights.intra, 500),
+    },
+    integrations = integration_metadata.normalize(opts.integrations),
+  }
 end
 
 return M
