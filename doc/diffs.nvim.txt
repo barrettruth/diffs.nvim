@@ -19,6 +19,9 @@ Diff commands, repository review, file comparison, and conflict resolution are
 available in diffs-collection.nvim:
     https://forge.barrettruth.com/barrettruth/diffs-collection.nvim
 
+See MIGRATION.md in the diffs.nvim repository for commands, settings, and
+mappings.
+
 ==============================================================================
 SETUP                                                     *diffs.nvim-setup*
 

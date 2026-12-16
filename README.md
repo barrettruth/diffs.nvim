@@ -7,8 +7,9 @@ It adds line backgrounds and intra-line highlights, and adjusts colors in native
 diff windows.
 
 > [!NOTE]
-> For `:Diff`, `:Review` (formerly `:Diff review`), and conflict resolution, install
+> For `:Diff`, `:Review`, and conflict resolution, install
 > [diffs-collection.nvim](https://forge.barrettruth.com/barrettruth/diffs-collection.nvim).
+> See the [migration guide](MIGRATION.md) for commands, settings, and mappings.
 
 <img width="1719" height="1040" alt="image" src="https://github.com/user-attachments/assets/c26cd9d4-b8f7-4386-aa47-6e7cf2fef9cb" />
 
