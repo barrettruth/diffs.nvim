@@ -3,6 +3,8 @@ local M = {}
 local keys = { 'fugitive', 'neogit', 'neojj' }
 
 local metadata = {
+  gitsigns = {},
+  telescope = {},
   fugitive = {
     filetypes = { 'fugitive' },
   },
@@ -21,10 +23,9 @@ local metadata = {
 function M.normalize(values)
   local result = {}
   for key, value in pairs(values or {}) do
-    if type(key) == 'number' then
-      result[value] = true
-    else
-      result[key] = value
+    local name = type(key) == 'number' and value or key
+    if metadata[name] then
+      result[name] = type(key) == 'number' or value == true
     end
   end
   return result
